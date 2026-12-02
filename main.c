@@ -7,7 +7,6 @@
 
 #include <stdio.h>
 
-/* Opcoes aceitas pelo menu principal. */
 #define OPCAO_NOVO_JOGO 'N'
 #define OPCAO_CONTINUAR 'C'
 #define OPCAO_RANKING 'R'
@@ -15,7 +14,6 @@
 #define OPCAO_AJUDA 'A'
 #define OPCAO_SAIR 'X'
 
-/* Converte letras ASCII minusculas para maiusculas. */
 char converteMaiusculo(char caractere)
 {
     if (caractere >= 'a' && caractere <= 'z') {
@@ -25,10 +23,6 @@ char converteMaiusculo(char caractere)
     return caractere;
 }
 
-/*
- * Le uma linha contendo uma unica opcao.
- * Retorna 1 para uma opcao, -1 para entrada invalida e 0 no fim da entrada.
- */
 int leOpcao(char *opcao)
 {
     char linha[128];
@@ -68,7 +62,6 @@ int leOpcao(char *opcao)
     return 1;
 }
 
-/* Mostra as opcoes disponiveis no menu principal. */
 void exibeMenu(void)
 {
     printf("\n=== Potion Sort ===\n");
@@ -84,15 +77,12 @@ int main(void)
 {
     char opcao;
     int resultadoLeitura;
-    int executando = 1;
 
-    /* Repete o menu ate o usuario escolher sair ou a entrada terminar. */
-    while (executando) {
+    do {
         exibeMenu();
         printf("Escolha uma opcao: ");
         fflush(stdout);
 
-        /* Trata fim de entrada e rejeita linhas vazias ou com varias opcoes. */
         resultadoLeitura = leOpcao(&opcao);
         if (resultadoLeitura == 0) {
             printf("\nEntrada encerrada.\n");
@@ -104,7 +94,6 @@ int main(void)
             continue;
         }
 
-        /* Encaminha cada opcao para sua acao (ainda nao implementada). */
         switch (opcao) {
         case OPCAO_NOVO_JOGO:
             printf("Opcao N selecionada; funcionalidade sera implementada na proxima etapa.\n");
@@ -123,13 +112,12 @@ int main(void)
             break;
         case OPCAO_SAIR:
             printf("Ate a proxima!\n");
-            executando = 0;
             break;
         default:
             printf("Opcao invalida. Tente novamente.\n");
             break;
         }
-    }
+    } while (opcao != OPCAO_SAIR);
 
     return 0;
 }
